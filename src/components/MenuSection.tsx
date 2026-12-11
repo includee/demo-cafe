@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { AddToList } from './AddToList'
 import { price as fmt } from '../lib/menu'
+import { lenis } from '../lib/scroll'
 import { useSearchParams } from 'react-router-dom'
 import { menu, tagLabels, type MenuItem, type Tag } from '../data/menu'
 import { Img } from './Img'
@@ -55,6 +56,8 @@ export function MenuSection() {
   const reduce = useReducedMotion()
   const active = menu.find((c) => c.id === params.get('c')) ?? menu[0]
   const strip = useRef<HTMLDivElement>(null)
+  const nav = useRef<HTMLElement>(null)
+  const items = useRef<HTMLDivElement>(null)
 
   const [query, setQuery] = useState('')
   const [diet, setDiet] = useState<string[]>([])
@@ -69,7 +72,20 @@ export function MenuSection() {
   const found = results.reduce((s, c) => s + c.items.length, 0)
 
   const reset = () => { setQuery(''); setDiet([]) }
-  const select = (id: string) => { reset(); setParams({ c: id }, { replace: true, preventScrollReset: true }) }
+  const select = (id: string) => {
+    reset()
+    setParams({ c: id }, { replace: true, preventScrollReset: true, state: { keepScroll: true } })
+    // Stay put, unless the reader is already further down the list: then bring the new category's start into view
+    const el = items.current
+    if (!el) return
+    const header = document.querySelector('header')?.getBoundingClientRect().bottom ?? 0
+    const strip = window.matchMedia('(min-width: 1024px)').matches ? 0 : nav.current?.offsetHeight ?? 0
+    const target = el.getBoundingClientRect().top + window.scrollY - header - strip - 16
+    if (window.scrollY <= target) return
+    const l = lenis()
+    if (l) l.scrollTo(target, { duration: reduce ? 0 : 0.8 })
+    else window.scrollTo({ top: target, behavior: reduce ? 'auto' : 'smooth' })
+  }
 
   useEffect(() => {
     const el = strip.current?.querySelector<HTMLElement>('[aria-current="true"]')
@@ -79,7 +95,7 @@ export function MenuSection() {
   return (
     <section aria-label="Menu" className="gutter wrap pb-24 lg:grid lg:grid-cols-12 lg:gap-10">
       {/* category navigation */}
-      <nav aria-label="Menu categories" className="sticky top-[4.5rem] z-30 -mx-5 border-y border-espresso/15 bg-ivory/95 backdrop-blur-sm md:-mx-10 md:top-24 lg:top-32 lg:col-span-3 lg:mx-0 lg:h-fit lg:self-start lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
+      <nav ref={nav} aria-label="Menu categories" className="sticky top-[4.5rem] z-30 -mx-5 border-y border-espresso/15 bg-ivory/95 backdrop-blur-sm md:-mx-10 md:top-24 lg:top-32 lg:col-span-3 lg:mx-0 lg:h-fit lg:self-start lg:border-0 lg:bg-transparent lg:backdrop-blur-none">
         <div ref={strip} className="scrollbar-none flex gap-1 overflow-x-auto px-5 md:px-10 lg:block lg:overflow-visible lg:px-0">
           {menu.map((c, i) => {
             const on = !searching && c.id === active.id
@@ -102,7 +118,7 @@ export function MenuSection() {
       </nav>
 
       {/* items */}
-      <div className="mt-10 lg:col-span-6 lg:mt-0" aria-live="polite">
+      <div ref={items} className="mt-10 scroll-mt-40 lg:col-span-6 lg:mt-0" aria-live="polite">
         <div className="mb-10">
           <label className="flex min-h-14 items-center gap-3 border-b border-espresso/40 focus-within:border-terracotta">
             <Search size={18} aria-hidden />
