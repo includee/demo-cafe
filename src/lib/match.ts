@@ -19,10 +19,14 @@ function score(d: Drink, a: Answers) {
   return max ? Math.round((got / max) * 100) : 100
 }
 
-/** Best first. "No milk" and "No caffeine" are strict: drinks that break them are never offered. */
+/**
+ * Best first. "No milk", "No caffeine" and the temperature are strict: a hot drink is never offered
+ * to someone who asked for ice. Temperature only relaxes if nothing else would be left.
+ */
 export function rank(list: Drink[], a: Answers) {
-  return list
-    .filter((d) => (a.milk !== 'none' || d.milk === 'none') && (a.caffeine !== 'none' || d.caffeine === 'none'))
+  const safe = list.filter((d) => (a.milk !== 'none' || d.milk === 'none') && (a.caffeine !== 'none' || d.caffeine === 'none'))
+  const right = a.temp ? safe.filter((d) => d.temp === a.temp) : safe
+  return (right.length ? right : safe)
     .map((d) => ({ drink: d, match: score(d, a) }))
     .sort((x, y) => y.match - x.match)
 }
