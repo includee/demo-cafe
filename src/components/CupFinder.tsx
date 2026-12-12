@@ -37,6 +37,11 @@ export function CupFinder() {
   const found = findItem(pick.drink.name)!
   const others = ranked.filter((r) => r !== pick).slice(0, 2)
 
+  // the cup pours whatever the answers so far really lead to; it stays empty until something is chosen
+  const answered = questions.filter(({ key }) => answers[key])
+  const shown = answered.length || done ? pick : undefined
+  const label = (key: string, v: string) => (key === 'milk' && v === 'none' ? 'No milk' : traits[v])
+
   const answer = (key: keyof Answers, value?: string) => {
     setAnswers((s) => ({ ...s, [key]: value }))
     setStep(step + 1)
@@ -51,20 +56,30 @@ export function CupFinder() {
     const d = pick.drink
     const ok = key === 'flavour' ? d.flavour.includes(answers.flavour!) : d[key] === wanted
     const actual = key === 'flavour' ? d.flavour[0] : d[key]
-    const label = key === 'milk' && actual === 'none' ? 'No milk' : traits[ok ? wanted : actual]
-    return [{ key, ok, label }]
+    return [{ key, ok, label: label(key, ok ? wanted : actual) }]
   })
 
   return (
     <section id="finder" className="gutter wrap py-24 md:py-36">
-      <div className="grid gap-12 lg:grid-cols-12">
-        <div className="lg:col-span-5">
+      <div className="grid gap-6 lg:grid-cols-12 lg:gap-x-12 lg:gap-y-6">
+        <div className="lg:col-span-5 lg:row-start-1">
           <SectionHeading num="04" label="Find your cup">Not sure <em className="text-terracotta">what to order?</em></SectionHeading>
           <p className="mt-5 max-w-sm text-espresso/75">Five quick questions. Watch your cup pour as you answer.</p>
-          <DrinkArt drink={pick.drink} fill={step / questions.length} className="mx-auto mt-6 hidden w-full max-w-64 lg:block" />
         </div>
 
-        <div className="border border-espresso/20 p-5 sm:p-10 lg:col-span-7">
+        {/* one live cup for every screen: a sticky strip on phones and tablets, a large cup beside the questions on desktop */}
+        <div aria-live="polite" className="sticky top-[4.75rem] z-10 flex items-center gap-4 border border-espresso/15 bg-ivory px-4 py-2 md:top-[6.25rem] lg:top-28 lg:col-span-5 lg:row-start-2 lg:block lg:self-start lg:border-0 lg:bg-transparent lg:p-0">
+          <DrinkArt key={shown?.drink.name ?? 'empty'} drink={shown?.drink} className="aspect-[4/5] h-24 shrink-0 sm:h-28 lg:mx-auto lg:h-auto lg:w-full lg:max-w-64" />
+          <div className="min-w-0 lg:mt-4 lg:text-center">
+            <p className="label text-terracotta">{shown ? (done ? (answered.length ? 'Your cup' : 'Barista’s choice') : 'Best fit so far') : 'Your cup is empty'}</p>
+            <p className="display mt-1 text-[clamp(1.6rem,6vw,2.4rem)] leading-none">{shown ? shown.drink.name : 'Pick an answer'}</p>
+            <p className="mt-1.5 text-sm text-espresso/65">
+              {answered.length ? answered.map(({ key }) => label(key, answers[key]!)).join(' · ') : 'It pours as you answer.'}
+            </p>
+          </div>
+        </div>
+
+        <div className="border border-espresso/20 p-5 sm:p-10 lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
           <div className="flex gap-2" aria-hidden>
             {questions.map((q, n) => (
               <span key={q.key} className="h-0.5 flex-1 overflow-hidden bg-espresso/15">
@@ -73,7 +88,7 @@ export function CupFinder() {
             ))}
           </div>
 
-          <div className="mt-8 min-h-[32rem]" aria-live="polite">
+          <div className="mt-8 min-h-[26rem] sm:min-h-[32rem]">
             <AnimatePresence mode="wait">
               <motion.div key={step} initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -40 }} transition={{ duration: 0.3 }}>
                 {!done && (
@@ -99,7 +114,6 @@ export function CupFinder() {
                 )}
                 {done && (
                   <div>
-                    <DrinkArt drink={pick.drink} className="mx-auto mb-4 w-40 lg:hidden" />
                     <p className="label text-terracotta">{checks.length ? `Your cup · ${pick.match}% match` : 'Barista’s choice'}</p>
                     <h3 className="display mt-3 text-5xl">{pick.drink.name}</h3>
                     <p className="mt-4 text-espresso/75">{pick.drink.why}</p>
