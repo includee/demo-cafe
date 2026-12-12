@@ -79,8 +79,12 @@ html.lenis, html.lenis body { height: auto; }
 .sun-range::-moz-range-track { height: 1px; background: currentColor; }
 .sun-range::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; background: var(--color-clay); border: 5px solid var(--color-ivory); }
 
-/* room for the phone action bar */
-@media (max-width: 767px) { footer { padding-bottom: 4rem; } }
+/* phone action bar: 3.5rem + home-indicator inset; shared so footer & floating buttons clear it */
+:root { --bar-h: 0px; }
+@media (max-width: 767px) {
+  :root { --bar-h: calc(3.5rem + env(safe-area-inset-bottom)); }
+  footer { padding-bottom: var(--bar-h); }
+}
 
 /* phones held sideways: shrink the oversized titles so content is visible */
 @media (max-height: 500px) and (max-width: 1023px) {
