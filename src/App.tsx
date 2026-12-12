@@ -1,9 +1,7 @@
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { Suspense, lazy } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
-import { Cursor } from './components/Cursor'
 import { MobileBar } from './components/MobileBar'
-import { TrayDrawer } from './components/TrayDrawer'
 import { TrayProvider } from './hooks/useTray'
 import { ReserveProvider } from './hooks/useReserve'
 import { Footer } from './components/Footer'
@@ -13,6 +11,8 @@ import { useSmoothScroll } from './hooks/useSmoothScroll'
 import Home from './pages/Home'
 
 const Menu = lazy(() => import('./pages/Menu'))
+const TrayDrawer = lazy(() => import('./components/TrayDrawer').then((m) => ({ default: m.TrayDrawer })))
+const Cursor = lazy(() => import('./components/Cursor').then((m) => ({ default: m.Cursor })))
 
 export default function App() {
   const location = useLocation()
@@ -42,8 +42,7 @@ export default function App() {
       </AnimatePresence>
       <Footer />
       <MobileBar />
-      <TrayDrawer />
-      <Cursor />
+      <Suspense fallback={null}><TrayDrawer /><Cursor /></Suspense>
       </ReserveProvider>
       </TrayProvider>
     </MotionConfig>

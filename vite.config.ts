@@ -15,4 +15,16 @@ const skipOriginals = (): Plugin => ({
 
 export default defineConfig({
   plugins: [react(), tailwindcss(), skipOriginals()],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: {
+          groups: [
+            { name: 'react', test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom)[\\/]/, priority: 3 },
+            { name: 'motion', test: /node_modules[\\/](motion|framer-motion|motion-dom|motion-utils)[\\/]/, priority: 2 },
+          ],
+        },
+      },
+    },
+  },
 })

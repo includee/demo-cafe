@@ -33,7 +33,7 @@ export function TrayDrawer() {
             layout type="button" onClick={() => setOpen(true)} aria-label={`My list, ${count} ${count === 1 ? 'item' : 'items'}`}
             initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }}
             transition={{ layout: { duration: 0.35, ease: [0.16, 1, 0.3, 1] } }}
-            className={`label fixed bottom-20 right-4 z-40 flex min-h-12 max-w-[calc(100vw-2rem)] items-center gap-3 overflow-hidden px-5 text-ivory shadow-[0_10px_30px_-12px_rgba(43,30,22,.6)] transition-colors duration-500 md:bottom-8 md:right-8 ${last ? 'bg-olive' : 'bg-terracotta hover:bg-espresso'}`}
+            className={`label fixed bottom-[calc(var(--bar-h)+0.75rem)] right-[max(1rem,env(safe-area-inset-right))] z-40 flex min-h-12 max-w-[calc(100vw-2rem)] items-center gap-3 overflow-hidden px-5 text-ivory shadow-[0_10px_30px_-12px_rgba(43,30,22,.6)] transition-colors duration-500 md:bottom-[max(2rem,env(safe-area-inset-bottom))] md:right-[max(2rem,env(safe-area-inset-right))] ${last ? 'bg-olive' : 'bg-terracotta hover:bg-espresso'}`}
           >
             <AnimatePresence mode="popLayout" initial={false}>
               {last ? (

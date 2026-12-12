@@ -3,22 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="canonical" href="https://example.com/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#F4EEE2" />
     <title>Hinata Café &amp; Roastery — a quiet room for slow coffee</title>
     <meta name="description" content="Hinata is an independent café and roastery: small-batch coffee, ceremonial matcha and bread baked every morning. Demo website." />
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hinata Café &amp; Roastery" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content="Hinata Café & Roastery" />
     <meta property="og:description" content="A quiet room for slow coffee, good bread and unhurried mornings." />
     <meta property="og:image" content="/images/hero-interior.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/images/hero-interior-800.webp" type="image/webp" media="(max-width: 1023px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/images/hero-interior.webp" type="image/webp" media="(min-width: 1024px)" fetchpriority="high" />
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,300..500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500&text=日向の一杯珈琲" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>
+    <noscript><h1>Hinata Café &amp; Roastery</h1><p>A quiet room for slow coffee, good bread and unhurried mornings. Please enable JavaScript to view the full site.</p></noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
