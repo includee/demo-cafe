@@ -69,7 +69,7 @@ export function CupFinder() {
 
         {/* one live cup for every screen: a sticky strip on phones and tablets, a large cup beside the questions on desktop */}
         <div aria-live="polite" className="sticky top-[4.75rem] z-10 flex items-center gap-4 border border-espresso/15 bg-ivory px-4 py-2 md:top-[6.25rem] lg:top-28 lg:col-span-5 lg:row-start-2 lg:block lg:self-start lg:border-0 lg:bg-transparent lg:p-0">
-          <DrinkArt key={shown?.drink.name ?? 'empty'} drink={shown?.drink} className="aspect-[4/5] h-24 shrink-0 sm:h-28 lg:mx-auto lg:h-auto lg:w-full lg:max-w-64" />
+          <DrinkArt drink={shown?.drink} className="aspect-[4/5] h-24 shrink-0 sm:h-28 lg:mx-auto lg:h-auto lg:w-full lg:max-w-64" />
           <div className="min-w-0 lg:mt-4 lg:text-center">
             <p className="label text-terracotta">{shown ? (done ? (answered.length ? 'Your cup' : 'Barista’s choice') : 'Best fit so far') : 'Your cup is empty'}</p>
             <p className="display mt-1 text-[clamp(1.6rem,6vw,2.4rem)] leading-none">{shown ? shown.drink.name : 'Pick an answer'}</p>
