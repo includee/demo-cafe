@@ -93,3 +93,6 @@ html.lenis, html.lenis body { height: auto; }
   main header { padding-top: 6rem; }
   main header h1 { font-size: 5rem; margin-top: 0.75rem; }
 }
+
+/* the custom coffee cursor replaces the pointer everywhere except form fields */
+html.has-cursor, html.has-cursor *:not(input):not(textarea):not(select) { cursor: none !important; }
